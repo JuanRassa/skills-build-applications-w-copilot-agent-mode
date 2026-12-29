@@ -30,13 +30,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: Implement route-specific React views and shared fetch behavior in `octofit-tracker/frontend/src/api/client.ts`. Reuse accessible loading, empty, success, and error states across Activities, Teams, Leaderboard, and Workout Suggestions, and keep workout requests tied to `mona@example.com`.
+- Logic tier decision: Add explicit Express route handlers and service functions under `octofit-tracker/backend/src`. Validate request payloads and ObjectIds before data access, return deliberate 4xx responses for invalid input, and keep route functions responsible only for HTTP behavior.
+- Data tier decision: Complete the Mongoose schemas first so model-level validation covers required identities and relationships. Keep MongoDB on port `27017`, use the shared database configuration, and implement stable, non-destructive seed upserts that preserve unrelated records and reconcile demo membership.
+- Activity tracking approach: Implement GET and POST `/api/activities` after the models are complete. Validate `userId` and `teamId` as existing ObjectId references, reject invalid input with 4xx responses, calculate positive points from submitted minutes, and record a valid occurred date.
+- Team management approach: Implement GET and POST `/api/teams` after schema validation. Reject teams without names, preserve submitted names and mascots, default members to an empty array, and expose member ObjectIds in responses.
+- Leaderboard approach: Aggregate activity `points` by each activity's team, join team names, sort totals highest first, and add 1-based ranks. Return the required `teamName`, `totalPoints`, and `rank` fields.
+- Workout suggestions approach: Implement matching for `GET /api/workouts/suggestions/:userEmail`, find the seeded or fixture user by decoded email, derive the user's goal or recent activity pattern, select matching workout records, and include an explanatory reason. Return a deliberate 404 for unknown users.
 
 ## Test plan
 

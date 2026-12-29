@@ -20,8 +20,8 @@ export async function createActivity(input: unknown) {
   if (!input || typeof input !== 'object') throw httpError(400, 'Activity data is required');
   const { userId, teamId, type, minutes } = input as Record<string, unknown>;
   if (typeof type !== 'string' || !type.trim()) throw httpError(400, 'Activity type is required');
-  if (typeof minutes !== 'number' || !Number.isFinite(minutes) || minutes <= 0) {
-    throw httpError(400, 'Minutes must be a positive number');
+  if (typeof minutes !== 'number' || !Number.isFinite(minutes) || minutes < 1) {
+    throw httpError(400, 'Minutes must be at least 1');
   }
 
   const userObjectId = asObjectId(userId, 'userId');
